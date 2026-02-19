@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERFA 16216*02 – Reçu de Don</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --blue: #2d4a8a;
+    --accent: #c8102e;
+    --gold: #b8972a;
+    --light: #f5f3ee;
+    --paper: #faf9f6;
+    --border: #c5bfb0;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #e8e4dc;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .page-header .flag-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #002395 33%, #fff 33% 67%, #ed2939 67%);
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    flex-shrink: 0;
+  }
+  .page-header h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .page-header .cerfa-badge {
+    margin-left: auto;
+    background: var(--navy);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .4rem .9rem;
+    border-radius: 4px;
+  }
+
+  /* ── Card ── */
+  .card {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  }
+
+  .card-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    letter-spacing: .02em;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .card-header .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .card-body { padding: 1.5rem; }
+
+  /* ── Section Title ── */
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: .35rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── Grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .col-full { grid-column: 1 / -1; }
+
+  /* ── Form Controls ── */
+  .field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .8rem; }
+  .field label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .field label .req { color: var(--accent); margin-left: 2px; }
+
+  input[type="text"], input[type="number"], input[type="date"],
+  textarea, select {
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: .55rem .8rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .92rem;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(45,74,138,.12);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ── Checkbox Options ── */
+  .checkbox-group { display: flex; flex-direction: column; gap: .5rem; }
+  .checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .5rem .7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .checkbox-option:hover { background: var(--light); }
+  .checkbox-option input[type="radio"],
+  .checkbox-option input[type="checkbox"] {
+    width: 16px; height: 16px;
+    margin-top: 2px;
+    accent-color: var(--navy);
+    flex-shrink: 0;
+  }
+  .checkbox-option span {
+    font-size: .85rem;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .checkbox-option.selected { background: rgba(45,74,138,.07); }
+
+  /* ── Amount Block ── */
+  .amount-block {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .amount-block .amount-title {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .8rem;
+  }
+  .amount-row { display: flex; gap: 1rem; align-items: flex-end; }
+  .amount-row .euros-field { flex: 0 0 180px; }
+  .amount-row .lettres-field { flex: 1; }
+
+  /* ── Payment Type ── */
+  .payment-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: .5rem;
+  }
+  .pay-chip {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: .85rem;
+    transition: all .2s;
+    background: #fff;
+  }
+  .pay-chip input { accent-color: var(--navy); }
+  .pay-chip:hover { border-color: var(--blue); }
+  .pay-chip.active { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+  /* ── Numero d'ordre ── */
+  .order-number-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 6px;
+    padding: .9rem 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .order-number-box .label {
+    font-size: .78rem;
+    opacity: .75;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .order-number-box .number {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-left: auto;
+    min-width: 80px;
+    text-align: right;
+  }
+
+  /* ── Separator ── */
+  hr.sep {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: 1.5rem 0;
+  }
+
+  /* ── Buttons ── */
+  .actions {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: .75rem 1.8rem;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .92rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+
+  /* ── Status Message ── */
+  .status-msg {
+    max-width: 900px;
+    margin: 1rem auto 0;
+    padding: .8rem 1.2rem;
+    border-radius: 5px;
+    font-size: .9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .status-msg.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .status-msg.error { background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; }
+
+  /* ── Print Receipt ── */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions, .page-header, .status-msg { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #999; max-width: 100%; margin: 0; }
+    .print-receipt { display: block !important; }
+    .form-view { display: none !important; }
+  }
+
+  /* ── Tooltip note ── */
+  .note {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: .3rem;
+    line-height: 1.4;
+  }
+
+  .divider-section { margin-bottom: 1.8rem; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .amount-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="flag-icon"></div>
+  <h1>
+    Reçu des dons et versements effectués par les entreprises<br>
+    <em style="font-size:.9em;color:#555">au titre de l'article 238 bis du code général des impôts</em>
+  </h1>
+  <div class="cerfa-badge">CERFA 16216*02</div>
+</div>
+
+<!-- ═══════════════════════════════ NUMÉRO D'ORDRE ═══════════════════════════════ -->
+<div class="card">
+  <div class="card-header"><div class="dot"></div> Numéro d'ordre du reçu</div>
+  <div class="card-body">
+    <div class="order-number-box">
+      <div>
+        <div class="label">Numéro d'ordre automatique</div>
+        <div style="font-size:.82rem;opacity:.7;margin-top:.2rem">Attribué lors de l'enregistrement dans Google Sheets</div>
+      </div>
+      <div class="number" id="displayOrderNum">—</div>
+    </div>
+    <div class="field" style="max-width:200px">
+      <label>Numéro d'ordre manuel <span style="font-size:.75rem;color:#999">(facultatif)</span></label>
+      <input type="text" id="orderNum" placeholder="ex: 2024-001" oninput="document.getElementById('displayOrderNum').textContent=this.value||'—'">
+    </div>
+    <p class="note">Si vous laissez vide, le numéro sera généré automatiquement lors de la sauvegarde dans Google Sheets.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ ORGANISME BÉNÉFICIAIRE ═══════════════════════════════ -->
+<div class="card">
+  <div class="card-header"><div class="dot"></div> Organisme bénéficiaire des dons et versements</div>
+  <div class="card-body">
+
+    <div class="divider-section">
+      <div class="section-title">Identification</div>
+      <div class="field">
+        <label>Dénomination de l'organisme <span class="req">*</span></label>
+        <input type="text" id="orgName" placeholder="Nom complet de l'association ou fondation…">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Numéro SIREN ou RNA <span class="req">*</span></label>
+          <input type="text" id="orgSiren" placeholder="ex: W123456789 ou 123 456 789">
+        </div>
+        <div class="field">
+          <label>Objet de l'organisme <span class="req">*</span></label>
+          <input type="text" id="orgObjet" placeholder="ex: Accueil et formation">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-section">
+      <div class="section-title">Adresse</div>
+      <div class="grid-3">
+        <div class="field">
+          <label>N°</label>
+          <input type="text" id="orgNumRue" placeholder="12">
+        </div>
+        <div class="field col-full" style="grid-column: 2 / -1;">
+          <label>Rue <span class="req">*</span></label>
+          <input type="text" id="orgRue" placeholder="Rue de la République…">
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label>Code postal <span class="req">*</span></label>
+          <input type="text" id="orgCP" placeholder="75001">
+        </div>
+        <div class="field">
+          <label>Commune <span class="req">*</span></label>
+          <input type="text" id="orgCommune" placeholder="Paris">
+        </div>
+        <div class="field">
+          <label>Pays</label>
+          <input type="text" id="orgPays" value="France">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-section">
+      <div class="section-title">Nature de l'organisme — cochez la case qui vous concerne</div>
+      <div class="checkbox-group" id="orgTypeGroup">
+
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="oeuvre_interet_general_asso1901" checked>
+          <span><strong>Œuvre ou organisme d'intérêt général</strong> – Association loi 1901</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="oeuvre_interet_general_util_pub">
+          <span><strong>Œuvre ou organisme d'intérêt général</strong> – Association ou fondation reconnue d'utilité publique</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="fondation_universitaire">
+          <span>Fondation universitaire ou fondation partenariale (art. L.719-12 et L.719-13 code éducation)</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="fondation_entreprise">
+          <span>Fondation d'entreprise</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="musee_france">
+          <span>Musée de France</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="aide_alimentaire">
+          <span>Organisme sans but lucratif fournissant gratuitement une aide alimentaire, des soins médicaux ou des produits de première nécessité</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="association_cultuelle">
+          <span>Association cultuelle ou établissement public des cultes reconnus d'Alsace-Moselle</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="enseignement_superieur">
+          <span>Établissement d'enseignement supérieur ou artistique public ou privé, d'intérêt général, à but non lucratif</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="organisme_agree_pme">
+          <span>Organisme agréé ayant pour objet exclusif d'accorder des aides financières aux PME (art. 4, ord. 238 bis CGI)</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="fonds_dotation">
+          <span>Fonds de dotation</span>
+        </label>
+        <label class="checkbox-option">
+          <input type="radio" name="orgType" value="autre">
+          <span>Autre (précisez) :</span>
+        </label>
+      </div>
+      <div class="field" id="autreTypeField" style="display:none;margin-top:.5rem;">
+        <input type="text" id="orgTypeAutre" placeholder="Précisez le type d'organisme…">
+      </div>
+
+      <!-- Date agrément conditionnel -->
+      <div class="field" id="agrement-date-field" style="display:none;margin-top:.8rem;max-width:260px">
+        <label>Date de l'agrément</label>
+        <input type="date" id="dateAgrement">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ ENTREPRISE DONATRICE ═══════════════════════════════ -->
+<div class="card">
+  <div class="card-header"><div class="dot"></div> Entreprise donatrice</div>
+  <div class="card-body">
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Dénomination de l'entreprise <span class="req">*</span></label>
+        <input type="text" id="donName" placeholder="Raison sociale…">
+      </div>
+      <div class="field">
+        <label>Forme juridique</label>
+        <input type="text" id="donForme" placeholder="ex: SAS, SARL, SA…">
+      </div>
+    </div>
+    <div class="field" style="max-width:280px">
+      <label>Numéro SIREN <span class="req">*</span></label>
+      <input type="text" id="donSiren" placeholder="123 456 789">
+    </div>
+
+    <hr class="sep">
+
+    <div class="section-title">Adresse de l'entreprise</div>
+    <div class="grid-3">
+      <div class="field">
+        <label>N°</label>
+        <input type="text" id="donNumRue" placeholder="12">
+      </div>
+      <div class="field" style="grid-column: 2 / span 2;">
+        <label>Rue <span class="req">*</span></label>
+        <input type="text" id="donRue" placeholder="Rue du Commerce…">
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Code postal <span class="req">*</span></label>
+        <input type="text" id="donCP" placeholder="69001">
+      </div>
+      <div class="field">
+        <label>Commune <span class="req">*</span></label>
+        <input type="text" id="donCommune" placeholder="Lyon">
+      </div>
+      <div class="field">
+        <label>Pays</label>
+        <input type="text" id="donPays" value="France">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DONS ET VERSEMENTS ═══════════════════════════════ -->
+<div class="card">
+  <div class="card-header"><div class="dot"></div> Dons et versements effectués par l'entreprise</div>
+  <div class="card-body">
+
+    <!-- Dons en nature -->
+    <div class="amount-block">
+      <div class="amount-title">🎁 Dons en nature</div>
+      <div class="amount-row">
+        <div class="field euros-field" style="margin:0">
+          <label>Montant (euros)</label>
+          <input type="number" id="donNatureEuros" min="0" step="0.01" placeholder="0.00" oninput="updateTotal()">
+        </div>
+        <div class="field lettres-field" style="margin:0">
+          <label>Montant en toutes lettres</label>
+          <input type="text" id="donNatureLettres" placeholder="ex: Cinq mille euros…">
+        </div>
+      </div>
+      <div class="field" style="margin-top:.8rem">
+        <label>Description des biens et prestations reçus (nature et quantité)</label>
+        <textarea id="donNatureDesc" placeholder="Ex: 10 ordinateurs portables modèle Dell XPS, mise à disposition de 2 salariés pendant 3 jours…"></textarea>
+      </div>
+    </div>
+
+    <!-- Versements -->
+    <div class="amount-block">
+      <div class="amount-title">💳 Versements (numéraire)</div>
+      <div class="amount-row">
+        <div class="field euros-field" style="margin:0">
+          <label>Montant (euros)</label>
+          <input type="number" id="versementsEuros" min="0" step="0.01" placeholder="0.00" oninput="updateTotal()">
+        </div>
+        <div class="field lettres-field" style="margin:0">
+          <label>Montant en toutes lettres</label>
+          <input type="text" id="versementsLettres" placeholder="ex: Deux mille cinq cents euros…">
+        </div>
+      </div>
+      <div class="field" style="margin-top:.8rem">
+        <label>Forme du versement</label>
+        <div class="payment-types" id="paymentTypes">
+          <label class="pay-chip"><input type="checkbox" name="payType" value="especes"> Remise d'espèces</label>
+          <label class="pay-chip"><input type="checkbox" name="payType" value="cheque"> Chèque</label>
+          <label class="pay-chip"><input type="checkbox" name="payType" value="virement"> Virement / Prélèvement / CB</label>
+          <label class="pay-chip"><input type="checkbox" name="payType" value="autre"> Autre</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="amount-block" style="border-color:var(--navy);background:rgba(26,39,68,.05)">
+      <div class="amount-title" style="color:var(--navy)">📊 Montant TOTAL des dons et versements</div>
+      <div class="amount-row">
+        <div class="field euros-field" style="margin:0">
+          <label>Total (euros)</label>
+          <input type="number" id="totalEuros" placeholder="0.00" readonly style="background:#f0f0f0;font-weight:700;font-size:1.05rem;">
+        </div>
+        <div class="field lettres-field" style="margin:0">
+          <label>Total en toutes lettres</label>
+          <input type="text" id="totalLettres" placeholder="ex: Sept mille cinq cents euros…">
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- Dates -->
+    <div class="section-title">Période des dons</div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Date / Début de période <span class="req">*</span></label>
+        <input type="date" id="dateDebut">
+      </div>
+      <div class="field">
+        <label>Fin de période <span style="font-size:.75rem;color:#999">(si période)</span></label>
+        <input type="date" id="dateFin">
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- Signature -->
+    <div class="section-title">Date et signature</div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Date de signature <span class="req">*</span></label>
+        <input type="date" id="dateSignature">
+      </div>
+      <div class="field">
+        <label>Nom et qualité du signataire</label>
+        <input type="text" id="signataire" placeholder="ex: Jean Dupont, Président">
+      </div>
+    </div>
+    <div class="field">
+      <label>Remarques / Notes internes</label>
+      <textarea id="remarques" placeholder="Notes internes (ne figurent pas sur le reçu imprimé)…" style="min-height:60px"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ ACTIONS ═══════════════════════════════ -->
+<div class="actions">
+  <button class="btn btn-primary" onclick="saveToSheets()">💾 Enregistrer dans Google Sheets</button>
+  <button class="btn btn-accent" onclick="printReceipt()">🖨️ Aperçu et impression</button>
+  <button class="btn btn-outline" onclick="resetForm()">↺ Nouveau reçu</button>
+</div>
+
+<div class="status-msg" id="statusMsg"></div>
+
+<!-- ═══════════════════════════════ PRINT PREVIEW ═══════════════════════════════ -->
+<div id="printPreviewOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;overflow-y:auto;padding:2rem;">
+  <div style="max-width:760px;margin:0 auto;background:#fff;padding:2.5rem;border-radius:8px;position:relative;">
+    <button onclick="document.getElementById('printPreviewOverlay').style.display='none'"
+      style="position:absolute;top:1rem;right:1rem;background:var(--accent);color:#fff;border:none;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:700">✕ Fermer</button>
+    <button onclick="window.print()"
+      style="position:absolute;top:1rem;right:6rem;background:var(--navy);color:#fff;border:none;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:700">🖨️ Imprimer</button>
+    <div id="printContent"></div>
+  </div>
+</div>
+
+
+
+<script>
+// ── Auto-calcul total ──
+function updateTotal() {
+  const n = parseFloat(document.getElementById('donNatureEuros').value) || 0;
+  const v = parseFloat(document.getElementById('versementsEuros').value) || 0;
+  document.getElementById('totalEuros').value = (n + v).toFixed(2);
+}
+
+// ── Afficher champ "autre type" ──
+document.querySelectorAll('input[name="orgType"]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.getElementById('autreTypeField').style.display = r.value === 'autre' ? 'block' : 'none';
+    const needAg = ['organisme_agree_pme','fondation_util_pub','organisme_agree_recherche'];
+    document.getElementById('agrement-date-field').style.display = needAg.includes(r.value) ? 'block' : 'none';
+  });
+});
+
+// ── Pay chips style ──
+document.querySelectorAll('.pay-chip input').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.closest('.pay-chip').classList.toggle('active', cb.checked);
+  });
+});
+
+// ── Load config ──
+window.onload = () => {
+  document.getElementById('sheetsWebAppUrl').value = 'https://script.google.com/macros/s/AKfycbxRr7oTb5zxtm_NkS36q8TD-coPXaeVNw4nX3v7-5DCHoJusVwMPcfBwuFs4iF4vBI/exec';
+  // prefill date signature today
+  document.getElementById('dateSignature').value = new Date().toISOString().split('T')[0];
+};
+
+function saveConfig() {
+  const url = document.getElementById('sheetsWebAppUrl').value.trim();
+  if (url) {
+    localStorage.setItem('cerfa_sheets_url', url);
+    showStatus('✅ Configuration sauvegardée !', 'success');
+  }
+}
+
+// ── Collect form data ──
+function collectData() {
+  const payTypes = [...document.querySelectorAll('input[name="payType"]:checked')].map(c => c.value).join(', ');
+  const orgType = document.querySelector('input[name="orgType"]:checked')?.value || '';
+  const orderNum = document.getElementById('orderNum').value || '';
+
+  return {
+    ordre: orderNum,
+    // Organisme
+    orgName: document.getElementById('orgName').value,
+    orgSiren: document.getElementById('orgSiren').value,
+    orgObjet: document.getElementById('orgObjet').value,
+    orgNumRue: document.getElementById('orgNumRue').value,
+    orgRue: document.getElementById('orgRue').value,
+    orgCP: document.getElementById('orgCP').value,
+    orgCommune: document.getElementById('orgCommune').value,
+    orgPays: document.getElementById('orgPays').value,
+    orgType: orgType,
+    orgTypeAutre: document.getElementById('orgTypeAutre').value,
+    dateAgrement: document.getElementById('dateAgrement').value,
+    // Donateur
+    donName: document.getElementById('donName').value,
+    donForme: document.getElementById('donForme').value,
+    donSiren: document.getElementById('donSiren').value,
+    donNumRue: document.getElementById('donNumRue').value,
+    donRue: document.getElementById('donRue').value,
+    donCP: document.getElementById('donCP').value,
+    donCommune: document.getElementById('donCommune').value,
+    donPays: document.getElementById('donPays').value,
+    // Montants
+    donNatureEuros: document.getElementById('donNatureEuros').value,
+    donNatureLettres: document.getElementById('donNatureLettres').value,
+    donNatureDesc: document.getElementById('donNatureDesc').value,
+    versementsEuros: document.getElementById('versementsEuros').value,
+    versementsLettres: document.getElementById('versementsLettres').value,
+    payTypes: payTypes,
+    totalEuros: document.getElementById('totalEuros').value,
+    totalLettres: document.getElementById('totalLettres').value,
+    dateDebut: document.getElementById('dateDebut').value,
+    dateFin: document.getElementById('dateFin').value,
+    dateSignature: document.getElementById('dateSignature').value,
+    signataire: document.getElementById('signataire').value,
+    remarques: document.getElementById('remarques').value,
+    createdAt: new Date().toISOString()
+  };
+}
+
+// ── Save to Google Sheets ──
+async function saveToSheets() {
+  const url = "https://script.google.com/macros/s/AKfycbxRr7oTb5zxtm_NkS36q8TD-coPXaeVNw4nX3v7-5DCHoJusVwMPcfBwuFs4iF4vBI/exec";
+  
+  const data = collectData();
+  if (!data.orgName || !data.donName || !data.totalEuros) {
+    showStatus('⚠️ Veuillez remplir au minimum : le nom de l\'organisme, le nom du donateur et le montant total.', 'error');
+    return;
+  }
+  try {
+    showStatus('⏳ Enregistrement en cours…', 'success');
+    const res = await fetch(url, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (json.status === 'success') {
+      if (json.orderNum) {
+        document.getElementById('orderNum').value = json.orderNum;
+        document.getElementById('displayOrderNum').textContent = json.orderNum;
+      }
+      showStatus('✅ Reçu n°' + (json.orderNum || data.ordre) + ' enregistré dans Google Sheets !', 'success');
+    } else {
+      showStatus('❌ Erreur : ' + (json.message || 'Inconnue'), 'error');
+    }
+  } catch (e) {
+    showStatus('❌ Erreur de connexion : ' + e.message, 'error');
+  }
+}
+
+// ── Print Preview ──
+function printReceipt() {
+  const d = collectData();
+  const formatDate = (s) => s ? s.split('-').reverse().join('/') : '…/…/……';
+  const orgTypeLabel = {
+    'oeuvre_interet_general_asso1901': 'Œuvre ou organisme d\'intérêt général – Association loi 1901',
+    'oeuvre_interet_general_util_pub': 'Œuvre ou organisme d\'intérêt général – Association/Fondation d\'utilité publique',
+    'fondation_universitaire': 'Fondation universitaire ou partenariale',
+    'fondation_entreprise': 'Fondation d\'entreprise',
+    'musee_france': 'Musée de France',
+    'aide_alimentaire': 'Organisme sans but lucratif – aide alimentaire/médicale',
+    'association_cultuelle': 'Association cultuelle ou établissement des cultes d\'Alsace-Moselle',
+    'enseignement_superieur': 'Établissement d\'enseignement supérieur ou artistique',
+    'organisme_agree_pme': 'Organisme agréé – aide aux PME',
+    'fonds_dotation': 'Fonds de dotation',
+    'autre': d.orgTypeAutre || 'Autre',
+  }[d.orgType] || d.orgType;
+
+  document.getElementById('printContent').innerHTML = `
+  <div style="font-family:'Times New Roman',serif;font-size:11pt;line-height:1.5;color:#000">
+    <div style="display:flex;align-items:flex-start;margin-bottom:1.5rem;border-bottom:2px solid #000;padding-bottom:1rem">
+      <div style="flex:1">
+        <div style="font-size:8pt;font-weight:bold;letter-spacing:.05em">RÉPUBLIQUE FRANÇAISE</div>
+        <div style="font-size:14pt;font-weight:bold;margin-top:.5rem">Reçu des dons et versements effectués par les entreprises</div>
+        <div style="font-size:10pt;font-style:italic">au titre de l'article 238 bis du code général des impôts</div>
+      </div>
+      <div style="text-align:right;font-size:9pt">
+        <div style="font-weight:bold">2041-MEC-SD</div>
+        <div>N° Cerfa : 16216*02</div>
+        <div style="margin-top:.4rem;font-size:10pt;border:1px solid #000;padding:.2rem .6rem;display:inline-block">
+          Numéro d'ordre : <strong>${d.ordre || '_______________'}</strong>
+        </div>
+      </div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;margin-bottom:1rem">
+      <tr><td colspan="2" style="background:#e8e8e8;font-weight:bold;padding:.4rem .6rem;border:1px solid #000;font-size:11pt">
+        Organisme bénéficiaire des dons et versements
+      </td></tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;width:30%;font-weight:bold">Dénomination :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.orgName}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">SIREN / RNA :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.orgSiren}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Adresse :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">
+          ${d.orgNumRue} ${d.orgRue}<br>${d.orgCP} ${d.orgCommune} – ${d.orgPays}
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Objet :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.orgObjet}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Nature :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">☑ ${orgTypeLabel}</td>
+      </tr>
+      ${d.dateAgrement ? `<tr><td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Date agrément :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${formatDate(d.dateAgrement)}</td></tr>` : ''}
+    </table>
+
+    <table style="width:100%;border-collapse:collapse;margin-bottom:1rem">
+      <tr><td colspan="2" style="background:#e8e8e8;font-weight:bold;padding:.4rem .6rem;border:1px solid #000">
+        Entreprise donatrice
+      </td></tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;width:30%;font-weight:bold">Dénomination :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.donName}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Forme juridique :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.donForme}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">SIREN :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.donSiren}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Adresse :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">
+          ${d.donNumRue} ${d.donRue}<br>${d.donCP} ${d.donCommune} – ${d.donPays}
+        </td>
+      </tr>
+    </table>
+
+    <table style="width:100%;border-collapse:collapse;margin-bottom:1rem">
+      <tr><td colspan="2" style="background:#e8e8e8;font-weight:bold;padding:.4rem .6rem;border:1px solid #000">
+        Dons et versements effectués par l'entreprise
+      </td></tr>
+      ${d.donNatureEuros ? `
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold;width:50%">Dons en nature (valeur en €) :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${parseFloat(d.donNatureEuros).toLocaleString('fr-FR',{minimumFractionDigits:2})} €</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">En toutes lettres :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.donNatureLettres}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Description des biens :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.donNatureDesc}</td>
+      </tr>` : ''}
+      ${d.versementsEuros ? `
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Versements (€) :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${parseFloat(d.versementsEuros).toLocaleString('fr-FR',{minimumFractionDigits:2})} €</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">En toutes lettres :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.versementsLettres}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Forme du versement :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.payTypes || '—'}</td>
+      </tr>` : ''}
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold;background:#f5f5f5">MONTANT TOTAL (€) :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold;font-size:13pt;background:#f5f5f5">
+          ${parseFloat(d.totalEuros||0).toLocaleString('fr-FR',{minimumFractionDigits:2})} €
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Total en toutes lettres :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">${d.totalLettres}</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #000;padding:.4rem .6rem;font-weight:bold">Période des dons :</td>
+        <td style="border:1px solid #000;padding:.4rem .6rem">
+          Du ${formatDate(d.dateDebut)} ${d.dateFin ? 'au ' + formatDate(d.dateFin) : ''}
+        </td>
+      </tr>
+    </table>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:1.5rem;border-top:1px solid #ccc;padding-top:1rem">
+      <div style="text-align:right">
+        <div>Fait le : <strong>${formatDate(d.dateSignature)}</strong></div>
+        <div style="margin-top:.3rem">Signature et cachet :</div>
+        <div style="margin-top:.3rem;font-style:italic;font-size:10pt">${d.signataire}</div>
+        <div style="margin-top:2rem;border-top:1px solid #000;width:200px;text-align:center;font-size:9pt">Cachet et signature</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;border-top:1px solid #ccc;padding-top:.5rem;font-size:8pt;color:#555;line-height:1.4">
+      L'organisme bénéficiaire des dons certifie sur l'honneur que les dons et versements décrits dans ce reçu ont bien été reçus conformément à l'article 238 bis du CGI.
+      Ce document peut être conservé par l'entreprise donatrice pour justifier la déduction fiscale.
+    </div>
+  </div>`;
+  document.getElementById('printPreviewOverlay').style.display = 'block';
+}
+
+// ── Reset ──
+function resetForm() {
+  if (!confirm('Effacer tous les champs pour un nouveau reçu ?')) return;
+  document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(i => {
+    if (i.id !== 'orgPays' && i.id !== 'donPays') i.value = '';
+  });
+  document.querySelectorAll('input[type="date"]').forEach(i => i.value = '');
+  document.querySelector('input[name="orgType"][value="oeuvre_interet_general_asso1901"]').checked = true;
+  document.querySelectorAll('input[name="payType"]').forEach(c => { c.checked = false; c.closest('.pay-chip').classList.remove('active'); });
+  document.getElementById('displayOrderNum').textContent = '—';
+  document.getElementById('dateSignature').value = new Date().toISOString().split('T')[0];
+  updateTotal();
+}
+
+// ── Status message ──
+function showStatus(msg, type) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = 'status-msg ' + type;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 6000);
+}
+</script>
+</body>
+</html>
